@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "infokuliah",
+  "main": "index.ts",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "infokuliah-db",
+      "database_id": "76d87e6e-3daa-449e-929d-e3895efd8f0b"
+    }
+  ]
+}
