@@ -49,6 +49,7 @@ app.delete('/api/tugas/:id', async (c) => {
 })
 
 // Halaman Utama Frontend (Vue 3 + Tailwind CSS)
+// Halaman Utama Frontend (Vue 3 + CSS Internal Anti-Blokir)
 app.get('/', (c) => {
   return c.html(`<!DOCTYPE html>
 <html lang="id">
@@ -56,82 +57,101 @@ app.get('/', (c) => {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InfoKuliah - Papan Jadwal & Tugas Kelas</title>
-  <script src="https://cdntailwindcss.com"></script>
-  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #1e293b; }
+    header { background: #4f46e5; color: white; padding: 20px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header-flex { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 4px 0 0; font-size: 13px; color: #e0e7ff; }
+    .badge-total { background: #6366f1; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    main { padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card h2 { margin: 0 0 14px; font-size: 16px; color: #334155; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    input:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.15); }
+    .btn-primary { background: #4f46e5; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-primary:hover { background: #4338ca; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .search-box { max-width: 320px; background: white; }
+    .filter-group { display: flex; gap: 8px; }
+    .btn-filter { background: white; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; color: #475569; }
+    .btn-filter.active { background: #4f46e5; color: white; border-color: #4f46e5; font-weight: 600; }
+    .grid-tugas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .tugas-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .tugas-card.selesai { background: #f1f5f9; opacity: 0.75; }
+    .tugas-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .matkul-tag { background: #eef2ff; color: #4338ca; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+    .deadline-text { font-size: 12px; color: #64748b; }
+    .tugas-title { margin: 4px 0; font-size: 16px; font-weight: 700; color: #0f172a; }
+    .tugas-title.coret { text-decoration: line-through; color: #64748b; }
+    .tugas-note { margin: 4px 0 0; font-size: 13px; color: #475569; }
+    .tugas-actions { display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    .btn-link { background: none; border: none; padding: 0; cursor: pointer; font-weight: 600; font-size: 12px; }
+    .btn-done { color: #059669; }
+    .btn-undo { color: #d97706; }
+    .btn-del { color: #e11d48; }
+    .empty-box { text-align: center; padding: 36px; background: white; border: 1px dashed #cbd5e1; border-radius: 12px; color: #94a3b8; font-size: 14px; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
+<body>
   <div id="app">
-    <header class="bg-indigo-600 text-white shadow">
-      <div class="max-w-4xl mx-auto px-4 py-5 flex items-center justify-between">
+    <header>
+      <div class="container header-flex">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight">🎓 InfoKuliah</h1>
-          <p class="text-indigo-100 text-sm">Papan Agenda, Pengumuman & Checklist Tugas Perkuliahan (Vue 3 + Hono + D1)</p>
+          <h1>🎓 InfoKuliah</h1>
+          <p>Papan Agenda, Pengumuman & Checklist Tugas Perkuliahan (Vue 3 + Hono + D1)</p>
         </div>
-        <span class="bg-indigo-500 px-3 py-1 rounded-full text-xs font-semibold">
-          {{ daftarTugas.length }} Agenda
-        </span>
+        <span class="badge-total">{{ daftarTugas.length }} Agenda</span>
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-      <section class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <h2 class="font-semibold text-slate-700 mb-3">+ Tambah Info / Tugas Baru</h2>
-        <form @submit.prevent="simpanTugas" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <input v-model="form.matkul" type="text" placeholder="Mata Kuliah (misal: Pemrograman Web)" required
-            class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <input v-model="form.judul" type="text" placeholder="Judul Tugas / Pengumuman" required
-            class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <input v-model="form.deadline" type="date"
-            class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <input v-model="form.catatan" type="text" placeholder="Catatan / Link Pengumpulan"
-            class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div class="md:col-span-2 flex justify-end">
-            <button type="submit"
-              class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm px-5 py-2 rounded-lg transition">
-              Simpan ke Papan
-            </button>
+    <main class="container">
+      <section class="card">
+        <h2>+ Tambah Info / Tugas Baru</h2>
+        <form @submit.prevent="simpanTugas">
+          <div class="form-grid">
+            <input v-model="form.matkul" type="text" placeholder="Mata Kuliah (misal: Pemrograman Web)" required />
+            <input v-model="form.judul" type="text" placeholder="Judul Tugas / Pengumuman" required />
+            <input v-model="form.deadline" type="date" />
+            <input v-model="form.catatan" type="text" placeholder="Catatan / Link Pengumpulan" />
+          </div>
+          <div style="margin-top: 14px; text-align: right;">
+            <button type="submit" class="btn-primary">Simpan ke Papan</button>
           </div>
         </form>
       </section>
 
-      <div class="flex flex-col sm:flex-row gap-3 justify-between items-center">
-        <input v-model="kataKunci" type="text" placeholder="Cari mata kuliah atau judul tugas..."
-          class="w-full sm:w-80 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        <div class="flex gap-2 text-xs">
-          <button @click="filterStatus = 'semua'" :class="filterStatus === 'semua' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600'" class="px-3 py-1.5 rounded-lg border">Semua</button>
-          <button @click="filterStatus = 'belum'" :class="filterStatus === 'belum' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600'" class="px-3 py-1.5 rounded-lg border">Belum Selesai</button>
-          <button @click="filterStatus = 'selesai'" :class="filterStatus === 'selesai' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600'" class="px-3 py-1.5 rounded-lg border">Selesai</button>
+      <div class="toolbar">
+        <input v-model="kataKunci" type="text" placeholder="Cari mata kuliah atau judul tugas..." class="search-box" />
+        <div class="filter-group">
+          <button @click="filterStatus = 'semua'" :class="['btn-filter', filterStatus === 'semua' ? 'active' : '']">Semua</button>
+          <button @click="filterStatus = 'belum'" :class="['btn-filter', filterStatus === 'belum' ? 'active' : '']">Belum Selesai</button>
+          <button @click="filterStatus = 'selesai'" :class="['btn-filter', filterStatus === 'selesai' ? 'active' : '']">Selesai</button>
         </div>
       </div>
 
-      <div v-if="loading" class="text-center py-10 text-slate-400 text-sm">Memuat data dari database D1...</div>
-      <div v-else-if="tugasTersaring.length === 0" class="text-center py-10 bg-white rounded-xl border border-dashed border-slate-300 text-slate-400 text-sm">
-        Belum ada agenda tugas yang sesuai.
-      </div>
+      <div v-if="loading" class="empty-box">Memuat data dari database D1...</div>
+      <div v-else-if="tugasTersaring.length === 0" class="empty-box">Belum ada agenda tugas yang sesuai.</div>
 
-      <section v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div v-for="item in tugasTersaring" :key="item.id"
-          :class="item.selesai ? 'bg-slate-100 border-slate-200 opacity-75' : 'bg-white border-slate-200'"
-          class="p-4 rounded-xl shadow-sm border flex flex-col justify-between gap-3">
+      <section v-else class="grid-tugas">
+        <div v-for="item in tugasTersaring" :key="item.id" :class="['tugas-card', item.selesai ? 'selesai' : '']">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
-                {{ item.matkul }}
-              </span>
-              <span class="text-xs text-slate-500">Deadline: {{ item.deadline }}</span>
+            <div class="tugas-top">
+              <span class="matkul-tag">{{ item.matkul }}</span>
+              <span class="deadline-text">Deadline: {{ item.deadline }}</span>
             </div>
-            <h3 :class="item.selesai ? 'line-through text-slate-500' : 'text-slate-800'" class="font-bold text-base">
-              {{ item.judul }}
-            </h3>
-            <p class="text-sm text-slate-600 mt-1">{{ item.catatan }}</p>
+            <h3 :class="['tugas-title', item.selesai ? 'coret' : '']">{{ item.judul }}</h3>
+            <p class="tugas-note">{{ item.catatan }}</p>
           </div>
-
-          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-            <button @click="ubahStatus(item.id)"
-              :class="item.selesai ? 'text-amber-600 hover:underline' : 'text-emerald-600 font-semibold hover:underline'">
+          <div class="tugas-actions">
+            <button @click="ubahStatus(item.id)" :class="['btn-link', item.selesai ? 'btn-undo' : 'btn-done']">
               {{ item.selesai ? 'Batal Selesai' : '✓ Tandai Selesai' }}
             </button>
-            <button @click="hapusTugas(item.id)" class="text-rose-500 hover:underline">Hapus</button>
+            <button @click="hapusTugas(item.id)" class="btn-link btn-del">Hapus</button>
           </div>
         </div>
       </section>
@@ -147,12 +167,7 @@ app.get('/', (c) => {
         const loading = ref(true)
         const kataKunci = ref('')
         const filterStatus = ref('semua')
-        const form = ref({
-          matkul: '',
-          judul: '',
-          deadline: '',
-          catatan: ''
-        })
+        const form = ref({ matkul: '', judul: '', deadline: '', catatan: '' })
 
         const tugasTersaring = computed(() => {
           return daftarTugas.value.filter((item) => {
@@ -198,15 +213,8 @@ app.get('/', (c) => {
         onMounted(muatData)
 
         return {
-          daftarTugas,
-          loading,
-          kataKunci,
-          filterStatus,
-          form,
-          tugasTersaring,
-          simpanTugas,
-          ubahStatus,
-          hapusTugas
+          daftarTugas, loading, kataKunci, filterStatus, form,
+          tugasTersaring, simpanTugas, ubahStatus, hapusTugas
         }
       }
     }).mount('#app')
