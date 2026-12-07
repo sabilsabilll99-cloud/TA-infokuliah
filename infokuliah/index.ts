@@ -56,8 +56,8 @@ app.get('/', (c) => {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InfoKuliah - Papan Jadwal & Tugas Kelas</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://unpkg.com"></script>
+  <script src="https://cdntailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
   <div id="app">
