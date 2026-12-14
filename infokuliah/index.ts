@@ -26,7 +26,7 @@ app.get('/', (c) => {
 <html>
 <head>
   <title>Info Kuliah</title>
-  <script src="https://unpkg.com">/vue@3/dist/vue.global.js</script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
   <div id="app">
