@@ -1,0 +1,20 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "infokuliah",
+	"compatibility_date": "2026-12-17",
+	"main": "server/index.ts",
+	"assets": {
+		"not_found_handling": "single-page-application"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "infokuliah-db",
+			"database_id": "76d87e6e-3daa-449e-929d-e3895efd8f0b"
+		}
+	]
+}
